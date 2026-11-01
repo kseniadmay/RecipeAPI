@@ -1,6 +1,6 @@
 # RECIPE API
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://recipeapi.up.railway.app/docs/)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://recipe.sovcbs.online/docs/)
 
 REST API для хранения рецептов: создание, поиск, фильтрация и избранное.  
 Проект демонстрирует архитектуру production-ready API с асинхронной обработкой задач и кэшированием.  
@@ -9,7 +9,7 @@ REST API для хранения рецептов: создание, поиск,
 ## Live Demo
 
 **Swagger документация:**  
-https://recipeapi.up.railway.app/docs/
+https://recipe.sovcbs.online/docs/
 
 
 ### 1. Тестовый пользователь
@@ -26,7 +26,7 @@ API защищён JWT. Токен нужен для всех операций, 
 Отправьте POST-запрос на логин пользователя `demo`:
 
 ```http
-POST https://recipeapi.up.railway.app/api/auth/login/
+POST https://recipe.sovcbs.online/api/auth/login/
 Content-Type: application/json
 
 {
