@@ -139,7 +139,7 @@ if DEBUG:
             'ENGINE': 'django.db.backends.postgresql',  # Используем PostgreSQL
             'NAME': config('DATABASE_NAME', default='recipe_db'),  # \
             'USER': config('DATABASE_USER', default='postgres'),  # \
-            'PASSWORD': config('DATABASE_PASSWORD', default='postgres'),  # - Берём все переменные из .env
+            'PASSWORD': config('DATABASE_PASSWORD', default=''),  # - Берём все переменные из .env
             'HOST': config('DATABASE_HOST', default='localhost'),  # / локалка = localhost, контейнер = db
             'PORT': config('DATABASE_PORT', default='5432'),  # /
         }
@@ -350,8 +350,6 @@ CELERY_RESULT_EXPIRES = 3600  # 1 час
 CELERY_TASK_TRACK_STARTED = True
 CELERY_TASK_TIME_LIMIT = 30 * 60  # 30 минут максимум на задачу
 
-print(f"📊 CELERY BROKER: {CELERY_BROKER_URL}")
-
 # ====================================
 # НАСТРОЙКА КЭШИРОВАНИЯ ЧЕРЕЗ REDIS
 # ====================================
@@ -387,8 +385,6 @@ else:
 # Время жизни кэшированных данных
 CACHE_TTL = 60 * 5  # 5 минут
 
-print(f"📦 REDIS CACHE: {CACHES['default']['LOCATION']}")
-
 # ====================================
 # Email Configuration (автоматическое переключение dev/prod)
 # ====================================
@@ -403,7 +399,6 @@ if DEBUG:
     EMAIL_HOST_USER = ''
     EMAIL_HOST_PASSWORD = ''
     DEFAULT_FROM_EMAIL = 'Recipe API Dev <noreply@recipeapi.local>'
-    print("📧 EMAIL MODE: Mailhog (Development) - письма в http://localhost:8025")
 else:
     # ПРОДАКШЕН: Gmail/Mail.ru SMTP (на Railway)
     EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.smtp.EmailBackend')
@@ -414,19 +409,6 @@ else:
     EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
     EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
     DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='Recipe API <noreply@recipeapi.com>')
-
-    # ДОПОЛНИТЕЛЬНОЕ ЛОГИРОВАНИЕ (для отладки)
-    print("=" * 60)
-    print("📧 EMAIL MODE: Production SMTP")
-    print(f"   Backend: {EMAIL_BACKEND}")
-    print(f"   Host: {EMAIL_HOST}")
-    print(f"   Port: {EMAIL_PORT}")
-    print(f"   TLS: {EMAIL_USE_TLS}")
-    print(f"   SSL: {EMAIL_USE_SSL}")
-    print(f"   User: {EMAIL_HOST_USER}")
-    print(f"   Password: {'*' * len(EMAIL_HOST_PASSWORD) if EMAIL_HOST_PASSWORD else 'NOT SET'}")
-    print(f"   From: {DEFAULT_FROM_EMAIL}")
-    print("=" * 60)
 
 # Таймаут для email
 EMAIL_TIMEOUT = 10
