@@ -24,16 +24,26 @@ import dj_database_url  # Подключаем для настройки баз�
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Определяем, что запущены тесты (до чтения обязательных секретов окружения)
+RUNNING_TESTS = (
+    'pytest' in sys.modules
+    or os.path.basename(sys.argv[0]).lower().startswith('pytest')
+    or bool(os.environ.get('PYTEST_CURRENT_TEST'))
+)
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 
 # ====================================
-# ОСНОВНЫЕ НАСТРОЙКИ БЕЗОПАСНОСТИ
+# ОСНОВНЫЕ НАСТРОКИ БЕЗОПАСНОСТИ
 # ====================================
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY')  # Берём SECRET_KEY из .env
+if RUNNING_TESTS:
+    SECRET_KEY = config('SECRET_KEY', default='test-secret-key-for-pytest-only-32bytes')
+else:
+    SECRET_KEY = config('SECRET_KEY')  # Берём SECRET_KEY из .env
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)  # Берём DEBUG из .env, если его нет - ставим False, приводим к
@@ -282,12 +292,6 @@ else:
 
 # Отключаем автоматический редирект на HTTPS во время запуска тестов, чтобы APIClient в pytest получал ожидаемые коды
 # ответов (200, 201 и т.д.) без перенаправления на https://testserver
-# Определяем, что мы запускаем тесты
-RUNNING_TESTS = (
-        'pytest' in sys.argv or  # через команду pytest
-        os.environ.get('PYTEST_CURRENT_TEST')  # или pytest создаёт эту переменную
-)
-
 if RUNNING_TESTS:
     # Используем SQLite в памяти
     DATABASES = {
@@ -412,6 +416,20 @@ else:
 
 # Таймаут для email
 EMAIL_TIMEOUT = 10
+
+# Изоляция кэша, Celery и email в тестовом режиме (после секций DEBUG/prod, чтобы не перезаписались)
+if RUNNING_TESTS:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'recipeapi-test-cache',
+        }
+    }
+    CELERY_TASK_ALWAYS_EAGER = True
+    CELERY_TASK_EAGER_PROPAGATES = True
+    CELERY_BROKER_URL = 'memory://'
+    CELERY_RESULT_BACKEND = 'cache+memory://'
+    EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
 
 LOGGING = {
     'version': 1,

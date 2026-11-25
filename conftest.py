@@ -1,6 +1,15 @@
 import pytest
+from django.core.cache import cache
 from rest_framework.test import APIClient
 from django.contrib.auth.models import User
+
+
+@pytest.fixture(autouse=True)
+def clear_cache():
+    """Очищает кэш перед и после каждого теста"""
+    cache.clear()
+    yield
+    cache.clear()
 
 
 @pytest.fixture

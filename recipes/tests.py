@@ -1,3 +1,4 @@
+import json
 import pytest
 from django.urls import reverse
 from rest_framework import status
@@ -52,17 +53,17 @@ class TestRecipeAPI:
             'cook_time': 5,
             'servings': 1,
             'difficulty': 'easy',
-            'ingredients': [
+            'ingredients_data': json.dumps([
                 {'name': 'Батон', 'amount': 2, 'unit': 'ломтик'},
                 {'name': 'Колбаса', 'amount': 4, 'unit': 'ломтик'}
-            ],
-            'steps': [
+            ]),
+            'steps_data': json.dumps([
                 {'order': 1, 'description': 'Взять батон'},
                 {'order': 2, 'description': 'Положить на него колбаску'}
-            ]
+            ])
         }
 
-        response = authenticated_client.post(url, data, format='json')
+        response = authenticated_client.post(url, data, format='multipart')
 
         assert response.status_code == status.HTTP_201_CREATED
         assert response.data['title'] == 'Бутерброд'
@@ -101,15 +102,15 @@ class TestRecipeAPI:
             'cook_time': recipe.cook_time,
             'servings': recipe.servings,
             'difficulty': recipe.difficulty,
-            'ingredients': [
-            {'name': 'Яйца', 'amount': 3, 'unit': 'шт'}
-        ],
-        'steps': [
-            {'order': 1, 'description': 'Жарить 10 минут'}
-        ]
-    }
+            'ingredients_data': json.dumps([
+                {'name': 'Яйца', 'amount': 3, 'unit': 'шт'}
+            ]),
+            'steps_data': json.dumps([
+                {'order': 1, 'description': 'Жарить 10 минут'}
+            ])
+        }
 
-        response = api_client.put(url, data, format='json')
+        response = api_client.put(url, data, format='multipart')
 
         assert response.status_code == status.HTTP_200_OK
         assert response.data['title'] == 'Обновлённое название'

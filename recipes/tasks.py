@@ -36,8 +36,8 @@ API: https://recipeapi.up.railway.app/api/
 Команда Recipe API'''
 
         # Используем разные методы в зависимости от окружения
-        if settings.DEBUG:
-            # Локально: Django send_mail (через Mailhog SMTP)
+        if settings.DEBUG or getattr(settings, 'RUNNING_TESTS', False):
+            # Локально и в тестах: Django send_mail (Mailhog / LocMem)
             print(f"✉️ Отправка email на {user.email}...")
 
             send_mail(
