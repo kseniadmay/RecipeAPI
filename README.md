@@ -47,7 +47,7 @@ Content-Type: application/json
 
 ### 3. Использование токена
 
-В Swagger ([https://recipeapi-service.onrender.com/docs/](https://recipeapi-service.onrender.com/docs/)):
+В Swagger ([https://recipe.sovcbs.online/docs/](https://recipe.sovcbs.online/docs/)):
 1. Нажмите `Authorize`
 2. Вставьте: `Bearer <введите_ваш_токен>`  
 
@@ -182,9 +182,9 @@ python manage.py runserver
 
 После запуска сервера, документация доступна по адресам:
 
-- **Swagger UI (Online)**: https://recipeapi-service.onrender.com/docs/
+- **Swagger UI (Online)**: https://recipe.sovcbs.online/docs/
 - **Swagger UI (Local)**: http://127.0.0.1:8000/docs/
-- **ReDoc (Online)**: https://recipeapi-service.onrender.com/redoc/
+- **ReDoc (Online)**: https://recipe.sovcbs.online/redoc/
 - **ReDoc (Local)**: http://127.0.0.1:8000/redoc/
 - **Admin панель**: http://127.0.0.1:8000/admin/
 
