@@ -1,6 +1,7 @@
 # RECIPE API
 
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://recipe.sovcbs.online/docs/)
+[![CI](https://github.com/kseniadmay/RecipeAPI/actions/workflows/ci.yml/badge.svg)](https://github.com/kseniadmay/RecipeAPI/actions/workflows/ci.yml)
 
 REST API для хранения рецептов: создание, поиск, фильтрация и избранное.  
 Проект демонстрирует архитектуру production-ready API с асинхронной обработкой задач и кэшированием.  
@@ -105,6 +106,7 @@ _Реализация:_ Docker Compose (db, redis, web, celery_worker, celery_be
 
 - **Документация API**: Swagger UI  
 _Реализация:_ OpenAPI
+
 ## Endpoints
 
 ### Аутентификация
