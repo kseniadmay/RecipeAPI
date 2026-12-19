@@ -117,7 +117,7 @@ _Реализация:_ Docker Compose (db, redis, web, celery_worker, celery_be
 - **Документация API**: Swagger UI  
 _Реализация:_ OpenAPI
 
-## Endpoints
+## Основные эндпоинты API
 
 ### Аутентификация
 
@@ -192,7 +192,7 @@ python manage.py runserver
 
 ## Документация API
 
-После запуска сервера, документация доступна по адресам:
+После запуска сервера документация доступна по адресам:
 
 - **Swagger UI (Online)**: https://recipe.sovcbs.online/docs/
 - **Swagger UI (Local)**: http://127.0.0.1:8000/docs/
@@ -300,13 +300,13 @@ curl http://127.0.0.1:8000/api/recipes/?difficulty=easy
 ```
 Компоненты:
 
-Django API – основное приложение (REST API)  
-PostgreSQL – реляционная база данных  
-Redis – кэш и брокер сообщений для Celery  
-Celery Worker – обработка фоновых задач  
-Celery Beat – выполнение периодических задач  
-Gunicorn – WSGI сервер  
-Docker Compose – управление сервисами
+- `Django API` – основное приложение (REST API)
+- `PostgreSQL` – реляционная база данных
+- `Redis` – кэш и брокер сообщений для Celery
+- `Celery Worker` – обработка фоновых задач
+- `Celery Beat` – выполнение периодических задач
+- `Gunicorn` – WSGI-сервер
+- `Docker Compose` – управление сервисами
 
 ## Структура проекта
 ```
@@ -359,7 +359,6 @@ RecipeAPI/                # Корень репозитория
 ## Автор
 
 GitHub: [@kseniadmay](https://github.com/kseniadmay)  
-Email: kseniadmay@gmail.com
 
 ## Лицензия
 
