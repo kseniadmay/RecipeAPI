@@ -2,12 +2,22 @@
 
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://recipe.sovcbs.online/docs/)
 [![CI](https://github.com/kseniadmay/RecipeAPI/actions/workflows/ci.yml/badge.svg)](https://github.com/kseniadmay/RecipeAPI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 REST API для хранения рецептов: создание, поиск, фильтрация и избранное.  
 Проект демонстрирует архитектуру production-ready API с асинхронной обработкой задач и кэшированием.  
 Проект реализован на Django REST Framework с JWT-аутентификацией и документацией Swagger.
 
 ## Live Demo
+
+![Swagger UI](docs/swagger_hero.png)
+
+<details>
+<summary>Показать все 32 эндпоинта (полный скриншот)</summary>
+
+![Все эндпоинты Swagger UI](docs/swagger.png)
+
+</details>
 
 **Swagger документация:**  
 https://recipe.sovcbs.online/docs/
